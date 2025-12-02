@@ -1,3 +1,11 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = [
+#     "altair==6.0.0",
+#     "polars==1.35.2",
+# ]
+# ///
+
 import marimo
 
 __generated_with = "0.18.1"
@@ -8,6 +16,14 @@ app = marimo.App(width="medium")
 def _(mo):
     mo.md(r"""
     # Interactive Marimo Notebook
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    This webpage is able to run Python code directly in your browser via Pyodide. To show the code used to generate this, click on the three dots on the right side a click on `Show Code`
     """)
     return
 
@@ -43,6 +59,12 @@ def _(pl):
 
 
 @app.cell
+def _(df):
+    df
+    return
+
+
+@app.cell
 def _(mo):
     mo.md(r"""
     ## Select beer styles
@@ -52,8 +74,8 @@ def _(mo):
 
 @app.cell
 def _(df, mo):
-    multiselect = mo.ui.multiselect.from_series(df["style"])
-    multiselect
+    multiselect = mo.ui.multiselect.from_series(df["style"], label = "")
+    mo.md(f"Choose a beer style: {multiselect}")
     return (multiselect,)
 
 
@@ -67,8 +89,8 @@ def _(mo):
 
 @app.cell
 def _(df, multiselect):
-    styles = df.filter(df["style"].is_in(multiselect.value))
-    return (styles,)
+    filtered = df.filter(df["style"].is_in(multiselect.value))
+    return (filtered,)
 
 
 @app.cell
@@ -80,10 +102,14 @@ def _(mo):
 
 
 @app.cell
-def _(alt, styles):
-    alt.Chart(styles).mark_boxplot(extent='min-max').encode(
-        x="style",
-        y="ibu"
+def _(alt, filtered):
+    alt.Chart(filtered).mark_boxplot(size = 50).encode(
+        x = alt.X("style", axis=alt.Axis(title = "Style")),
+        y = alt.Y("ibu", axis=alt.Axis(title = "International Bitterness Units (IBU)"))
+    ).configure_axis(
+        labelFontSize = 15,
+        labelAngle = 45,
+        titleFontSize = 20
     )
     return
 
