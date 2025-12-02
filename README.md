@@ -6,7 +6,7 @@ This repo shows how to publish an interactive Marimo notebook with Github Pages.
 
 ## Prerequisites
 
-Only `uv` is needed, you can get it from [https://docs.astral.sh/uv/](#0).
+Only `uv` is needed, you can get it from [https://docs.astral.sh/uv/](https://docs.astral.sh/uv/).
 
 
 ## Create a marimo notebook
