@@ -38,7 +38,7 @@ def _(mo):
 
 @app.cell
 def _(pl):
-    df = pl.read_csv("https://github.com/nickhould/craft-beers-dataset/raw/refs/heads/master/data/processed/beers.csv")
+    df = pl.read_csv("https://raw.githubusercontent.com/nickhould/craft-beers-dataset/refs/heads/master/data/processed/beers.csv")
     return (df,)
 
 
